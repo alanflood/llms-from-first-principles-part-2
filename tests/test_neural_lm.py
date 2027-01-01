@@ -80,7 +80,8 @@ def test_mlp_learns_and_sampling_is_repeatable():
     assert len(first) == 20
 
 
-def test_interpolated_model_is_a_distribution_even_for_new_contexts():
-    model = InterpolatedNGram(3, VOCAB.size, VOCAB.bos).fit(IDS)
+@pytest.mark.parametrize("weight", [1, 12])
+def test_interpolated_model_is_a_distribution_even_for_new_contexts(weight):
+    model = InterpolatedNGram(3, VOCAB.size, VOCAB.bos, weight).fit(IDS)
     for context in [(IDS[0], IDS[1]), (0, 0), (VOCAB.bos, VOCAB.bos)]:
         assert np.isclose(sum(model.prob(context, c) for c in range(VOCAB.size)), 1.0)

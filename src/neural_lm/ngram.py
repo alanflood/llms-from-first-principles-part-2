@@ -103,16 +103,18 @@ def reshape(p: np.ndarray, temperature: float) -> np.ndarray:
 class InterpolatedNGram:
     """A smarter count model: mix every order, so a rare context leans on shorter ones.
 
-    Witten-Bell smoothing. With T(h) the number of different characters seen after h,
-    and h' the context with its oldest character dropped,
+    Witten-Bell smoothing with one adjustable weight w. With T(h) the number of
+    different characters seen after h, and h' the context with its oldest character
+    dropped,
 
-        P(c | h) = (count(h, c) + T(h) * P(c | h')) / (count(h) + T(h))
+        P(c | h) = (count(h, c) + w * T(h) * P(c | h')) / (count(h) + w * T(h))
 
-    Below the empty context sits the uniform distribution.
+    A larger w leans more on the shorter context; w = 1 is the classic version. Below the empty context sits the uniform distribution.
     """
 
-    def __init__(self, order: int, vocab_size: int, bos: int) -> None:
+    def __init__(self, order: int, vocab_size: int, bos: int, weight: float = 1.0) -> None:
         self.order, self.vocab_size, self.bos = order, vocab_size, bos
+        self.weight = weight
 
     def fit(self, ids: list[int]) -> InterpolatedNGram:
         self.models = [NGramModel(n, self.vocab_size, self.bos, k=0.0).fit(ids)
@@ -126,8 +128,8 @@ class InterpolatedNGram:
             seen = model.counts.get(h)
             if seen is None:             # this context is new, so longer ones are too
                 break
-            distinct = len(seen)
-            p = (seen[nxt] + distinct * p) / (model.totals[h] + distinct)
+            pull = self.weight * len(seen)
+            p = (seen[nxt] + pull * p) / (model.totals[h] + pull)
         return p
 
     def perplexity(self, ids: list[int]) -> float:

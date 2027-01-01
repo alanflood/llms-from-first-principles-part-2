@@ -1,9 +1,9 @@
 times seen   share of    add-k   interpolated  neural
 in training  test        counts  counts        network
-never            27.2%   65.00         14.50     9.41
-1-9              33.4%   10.38          5.73     5.40
-10-99            30.4%    5.45          4.80     4.65
-100+              9.0%    7.06          7.18     6.97
+never            27.2%   65.00          8.88     9.41
+1-9              33.4%   10.38          4.74     5.40
+10-99            30.4%    5.45          4.17     4.65
+100+              9.0%    7.06          6.69     6.97
 
 closest characters by cosine similarity of their embeddings
 'a': 'i' 0.28  'A' 0.28  "'" 0.21  '$' 0.20

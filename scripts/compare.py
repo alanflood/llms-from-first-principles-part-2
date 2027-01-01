@@ -9,6 +9,7 @@ from neural_lm.ngram import InterpolatedNGram, NGramModel
 from neural_lm.train import losses, make_examples
 
 K_GRID = [0.001, 0.01, 0.1, 0.5, 1.0]
+WEIGHT_GRID = [1, 4, 8, 12, 16, 24]
 
 
 def main() -> None:
@@ -34,13 +35,18 @@ def main() -> None:
               f"{size:>10,}  {mlp_val:>7.2f} {mlp_test:>8.2f}", flush=True)
 
     print("\ninterpolated count model")
-    print("context  val PPL test PPL")
+    print("context  best weight  val PPL test PPL")
     best = math.inf, None
-    for context in (3, 4, 5, 6):
+    for context in (3, 4, 5, 6, 8):
         model = InterpolatedNGram(context + 1, vocab.size, vocab.bos).fit(train)
-        score = model.perplexity(val)
+        scores = {}
+        for weight in WEIGHT_GRID:       # tuned on the validation text, just like k
+            model.weight = weight
+            scores[weight] = model.perplexity(val)
+        model.weight = min(scores, key=scores.get)
+        score = scores[model.weight]
         best = min(best, (score, context))
-        print(f"{context:>7}  {score:>7.2f} {model.perplexity(test):>8.2f}", flush=True)
+        print(f"{context:>7}  {model.weight:>11}  {score:>7.2f} {model.perplexity(test):>8.2f}", flush=True)
     print(f"best on validation: context {best[1]}")
 
 

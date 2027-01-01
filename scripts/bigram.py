@@ -49,7 +49,7 @@ def main() -> None:
         target = torch.tensor([[counted.prob((h,), c) for c in range(vocab.size)] for h in rows])
         gap = (learned[rows] - target).abs().max().item()
         label = f"{least:,}+ times" if least == 1000 else "fewer times"
-        print(f"largest gap, {len(rows)} characters seen {label}: {gap:.3f}")
+        print(f"largest gap, {len(rows)} rows seen {label}: {gap:.3f}")
 
 
 if __name__ == "__main__":

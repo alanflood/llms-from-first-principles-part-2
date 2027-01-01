@@ -14,5 +14,5 @@ pair     seen  counted  learned
 'e '   22,290    0.292    0.292
 ':\n'   6,761    0.849    0.848
 'Zo'        5    0.031    0.006
-largest gap, 52 characters seen 1,000+ times: 0.014
-largest gap, 14 characters seen fewer times: 0.983
+largest gap, 52 rows seen 1,000+ times: 0.014
+largest gap, 14 rows seen fewer times: 0.983

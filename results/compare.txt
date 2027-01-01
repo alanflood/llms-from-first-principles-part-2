@@ -9,9 +9,10 @@ context  contexts  val PPL test PPL | parameters  val PPL test PPL
       8   508,744    23.52    28.47 |     67,697     5.15     6.26
 
 interpolated count model
-context  val PPL test PPL
-      3     5.56     7.51
-      4     5.03     7.13
-      5     5.17     7.49
-      6     5.62     8.17
-best on validation: context 4
+context  best weight  val PPL test PPL
+      3            4     5.47     6.93
+      4            4     4.76     6.27
+      5            8     4.52     5.83
+      6            8     4.44     5.74
+      8           12     4.40     5.58
+best on validation: context 8

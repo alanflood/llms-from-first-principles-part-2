@@ -14,7 +14,7 @@ from neural_lm.train import losses, make_examples
 
 CONTEXT = 6
 K = 0.01                                 # the validation choice for this order, from compare.py
-INTERPOLATED_CONTEXT = 4                 # likewise
+INTERPOLATED_CONTEXT, WEIGHT = 8, 12     # likewise
 GROUPS = [("never", 0, 0), ("1-9", 1, 9), ("10-99", 10, 99), ("100+", 100, math.inf)]
 
 
@@ -29,7 +29,7 @@ def main() -> None:
     train, val, test = split(vocab.encode(text))
     held_out = val if args.split == "validation" else test
     table = NGramModel(CONTEXT + 1, vocab.size, vocab.bos, k=K).fit(train)
-    interpolated = InterpolatedNGram(INTERPOLATED_CONTEXT + 1, vocab.size, vocab.bos).fit(train)
+    interpolated = InterpolatedNGram(INTERPOLATED_CONTEXT + 1, vocab.size, vocab.bos, WEIGHT).fit(train)
     mlp = load(vocab.size, CONTEXT, args.seed)
 
     seen = torch.tensor([table.totals.get(h, 0) for h, _ in table.contexts(held_out)])
