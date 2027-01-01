@@ -1,9 +1,9 @@
-times seen   share of    count table   neural network
-in training  validation  perplexity    perplexity
-never            20.7%       65.00             6.97
-1-9              34.1%        9.25             4.96
-10-99            35.6%        4.70             4.12
-100+              9.6%        6.45             6.47
+times seen   share of    add-k   interpolated  neural
+in training  validation  counts  counts        network
+never            20.7%   65.00          7.51     6.97
+1-9              34.1%    9.25          4.53     4.96
+10-99            35.6%    4.70          4.09     4.12
+100+              9.6%    6.45          6.59     6.47
 
 closest characters by cosine similarity of their embeddings
 'a': 'i' 0.28  'A' 0.28  "'" 0.21  '$' 0.20

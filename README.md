@@ -35,7 +35,7 @@ python scripts/generate.py      # write some text
 pytest
 ```
 
-On a 4-core CPU, `bigram.py` took about half a minute and each MLP 17 to 34 seconds. Results may differ in the last digit on other machines. `results/train_mlps.txt` also has two more random seeds: `python scripts/train_mlps.py --seeds 1234 1 2`.
+On a 4-core CPU, `bigram.py` took about half a minute and each MLP 17 to 34 seconds. Results may differ in the last digit on other machines. `results/train_mlps.txt` also has two more random seeds: `python scripts/train_mlps.py --seeds 1234 1 2`. After that, `generalise.py --seed 1` shows whether a finding holds for another seed.
 
 ## Data
 

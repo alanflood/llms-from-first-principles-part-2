@@ -1,0 +1,15 @@
+times seen   share of    add-k   interpolated  neural
+in training  validation  counts  counts        network
+never            20.7%   65.00          7.51     7.10
+1-9              34.1%    9.25          4.53     4.96
+10-99            35.6%    4.70          4.09     4.14
+100+              9.6%    6.45          6.59     6.53
+
+closest characters by cosine similarity of their embeddings
+'a': 'k' 0.21  '&' 0.19  'E' 0.15  'A' 0.10
+'e': 'y' 0.36  'E' 0.30  'z' 0.28  'k' 0.25
+'t': 'h' 0.24  'T' 0.22  "'" 0.19  'e' 0.17
+'T': 'S' 0.36  '!' 0.31  'v' 0.26  'c' 0.25
+'K': '?' 0.59  'k' 0.37  'V' 0.34  '!' 0.31
+'.': '!' 0.79  '?' 0.74  ':' 0.50  'N' 0.39
+'?': '!' 0.80  '.' 0.74  'K' 0.59  ';' 0.48
