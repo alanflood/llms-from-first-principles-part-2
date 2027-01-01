@@ -1,0 +1,15 @@
+times seen   share of    count table   neural network
+in training  validation  perplexity    perplexity
+never            20.7%       65.00             6.97
+1-9              34.1%        9.25             4.96
+10-99            35.6%        4.70             4.12
+100+              9.6%        6.45             6.47
+
+closest characters by cosine similarity of their embeddings
+'a': 'i' 0.28  'A' 0.28  "'" 0.21  '$' 0.20
+'e': 'k' 0.24  'E' 0.22  'v' 0.20  "'" 0.19
+'t': 'T' 0.48  'x' 0.28  'g' 0.28  'z' 0.26
+'T': 't' 0.48  'C' 0.35  '!' 0.34  'J' 0.34
+'K': 'k' 0.57  'I' 0.49  '&' 0.40  'V' 0.35
+'.': '?' 0.89  '!' 0.75  ':' 0.58  ';' 0.47
+'?': '.' 0.89  '!' 0.77  ':' 0.56  ';' 0.50

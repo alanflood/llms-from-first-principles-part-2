@@ -1,0 +1,18 @@
+count table, training loss: 2.4485 nats
+
+ step  training loss
+    0  4.1744
+   10  3.0470
+  100  2.5653
+  500  2.4763
+ 1000  2.4629
+ 2000  2.4559
+
+pair     seen  counted  learned
+'th'   18,629    0.346    0.346
+'qu'      511    1.000    0.980
+'e '   22,290    0.292    0.292
+':\n'   6,761    0.849    0.848
+'Zo'        5    0.031    0.006
+largest gap, 52 characters seen 1,000+ times: 0.014
+largest gap, 14 characters seen fewer times: 0.983

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-lm"
+version = "0.1.0"
+description = "Companion code for 'From Counts to a Neural Network': a neural bigram model and an MLP language model."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "The Confidence Interval"}]
+# PyTorch is pinned exactly because the printed results depend on its version.
+dependencies = ["torch==2.16.0", "numpy>=2.0,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "ruff>=0.9,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
